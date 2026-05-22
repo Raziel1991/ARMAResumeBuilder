@@ -1,0 +1,78 @@
+{
+  "jobPosting": {
+    "company": "Example Company",
+    "jobTitle": "Azure DevOps Engineer",
+    "jobPostingUrl": "https://example.com/job/123",
+    "jobPostingDate": "2026-05-22",
+    "jobLocation": "Toronto, ON / Remote",
+    "employmentType": "Full-time",
+    "salaryBase": "90000",
+    "salaryTop": "120000",
+    "salaryCurrency": "CAD",
+    "salaryPeriod": "year",
+    "sourceSite": "Company Career Site",
+    "jobId": "123",
+    "jobDescription": "Short plain-text summary of the role from the job posting.",
+    "responsibilities": [
+      "Collaborate with team members to achieve successful continuous delivery solutions.",
+      "Build and maintain cloud environments using Terraform and Kubernetes."
+    ],
+    "qualifications": [
+      "Experience with Azure DevOps, Terraform, Kubernetes, or related cloud automation tools.",
+      "Experience supporting CI/CD pipelines and infrastructure automation."
+    ],
+    "generatedDate": "2026-05-22",
+    "applicationStatus": "ResumeGenerated",
+    "notes": ""
+  },
+  "fullName": "Alfonso Raziel Mendoza Avila",
+  "email": "example@email.com",
+  "phone": "123-456-7890",
+  "linkedIn": "linkedin.com/in/example",
+  "github": "github.com/Raziel1991",
+  "location": "Toronto, ON",
+  "targetRole": "Azure DevOps Engineer",
+  "professionalSummary": "Cloud and DevOps professional with experience supporting automation, CI/CD, infrastructure provisioning, and reliable delivery workflows across modern engineering environments.",
+  "technicalSkills": [
+    "Azure DevOps",
+    "Azure",
+    "Terraform",
+    "Ansible",
+    "PowerShell",
+    "CI/CD",
+    "Git"
+  ],
+  "experience": [
+    {
+      "company": "Company Name",
+      "jobTitle": "DevOps Engineer",
+      "location": "Remote / Canada",
+      "dateRange": "Aug 2025 - Present",
+      "bullets": [
+        "Supported CI/CD workflows that improved build reliability and reduced manual release effort.",
+        "Maintained infrastructure automation using Terraform, PowerShell, and Git-based review workflows.",
+        "Collaborated with engineering teams to troubleshoot deployment issues and improve operational documentation."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "Terraform Landing Zone Support",
+      "description": "Infrastructure automation project focused on repeatable Azure environment provisioning.",
+      "sourceProjectIds": [
+        "terraform-landing-zone-support"
+      ],
+      "bullets": [
+        "Created reusable Terraform modules for resource groups, networking, and access configuration.",
+        "Documented deployment steps so environments could be recreated consistently across teams."
+      ]
+    }
+  ],
+  "education": [
+    "Computer Programming Diploma - Example College"
+  ],
+  "certifications": [
+    "Microsoft Azure Fundamentals"
+  ]
+}
+

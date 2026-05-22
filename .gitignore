@@ -1,0 +1,38 @@
+# .NET build output
+bin/
+obj/
+artifacts/
+TestResults/
+
+# Published executables and generated release bundles
+publish/
+
+# Local ResumeBuilder output
+applications/
+applications-*/
+storage/
+
+# Local/generated resume inputs and private source material
+/tailored-resume.json
+/ResumeBuilder_Project.md
+/master-resume-template.md
+
+# Generated documents and temporary files
+*.docx
+*.tmp
+*.temp
+*.log
+
+# IDE and editor state
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.rsuser
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
