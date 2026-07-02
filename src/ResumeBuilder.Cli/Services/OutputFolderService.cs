@@ -38,7 +38,7 @@ public sealed class OutputFolderService
         "LPT9"
     };
 
-    public OutputPlan CreateForOutputRoot(string outputRoot, JobPostingInfo jobPosting)
+    public OutputPlan CreateForOutputRoot(string outputRoot, JobPostingInfo jobPosting, string? fullName)
     {
         var fullOutputRoot = Path.GetFullPath(outputRoot);
         Directory.CreateDirectory(fullOutputRoot);
@@ -46,10 +46,11 @@ public sealed class OutputFolderService
         var folderName = BuildApplicationFolderName(jobPosting);
         var outputFolder = Path.Combine(fullOutputRoot, folderName);
         Directory.CreateDirectory(outputFolder);
+        var resumeFileName = BuildResumeFileName(fullName);
 
         return new OutputPlan(
             outputFolder,
-            Path.Combine(outputFolder, "resume.docx"),
+            Path.Combine(outputFolder, resumeFileName),
             Path.Combine(outputFolder, "tailored-resume.json"),
             Path.Combine(outputFolder, "metadata.json"));
     }
@@ -75,12 +76,17 @@ public sealed class OutputFolderService
 
     private static string BuildApplicationFolderName(JobPostingInfo jobPosting)
     {
-        var generatedDate = SanitizeFolderSegment(ResolveDateSegment(jobPosting.GeneratedDate));
         var company = SanitizeFolderSegment(jobPosting.Company);
         var jobTitle = SanitizeFolderSegment(jobPosting.JobTitle);
 
-        var folderName = string.Join("_", new[] { generatedDate, company, jobTitle }.Where(segment => segment.Length > 0));
+        var folderName = string.Join("_", new[] { company, jobTitle }.Where(segment => segment.Length > 0));
         return folderName.Length <= 180 ? folderName : folderName[..180].Trim('-', '_', '.');
+    }
+
+    private static string BuildResumeFileName(string? fullName)
+    {
+        var name = SanitizeFileNameSegment(fullName);
+        return $"{name}_Resume.docx";
     }
 
     private static string ResolveDateSegment(string? value)
@@ -142,6 +148,50 @@ public sealed class OutputFolderService
         return sanitized.Length <= 80 ? sanitized : sanitized[..80].Trim('-', '_', '.');
     }
 
+    private static string SanitizeFileNameSegment(string? value)
+    {
+        var normalized = (value ?? "Resume").Normalize(NormalizationForm.FormD);
+        var builder = new StringBuilder();
+        var lastWasSeparator = false;
+
+        foreach (var character in normalized)
+        {
+            var category = CharUnicodeInfo.GetUnicodeCategory(character);
+            if (category == UnicodeCategory.NonSpacingMark)
+            {
+                continue;
+            }
+
+            if (character <= 127 && char.IsLetterOrDigit(character))
+            {
+                builder.Append(character);
+                lastWasSeparator = false;
+                continue;
+            }
+
+            if (character == '_' || character == '-' || char.IsWhiteSpace(character))
+            {
+                AppendFileNameSeparator(builder, ref lastWasSeparator);
+                continue;
+            }
+
+            AppendFileNameSeparator(builder, ref lastWasSeparator);
+        }
+
+        var sanitized = builder.ToString().Trim('_', '-', '.');
+        if (string.IsNullOrWhiteSpace(sanitized))
+        {
+            sanitized = "Resume";
+        }
+
+        if (ReservedWindowsNames.Contains(sanitized))
+        {
+            sanitized = $"_{sanitized}";
+        }
+
+        return sanitized.Length <= 100 ? sanitized : sanitized[..100].Trim('_', '-', '.');
+    }
+
     private static void AppendSeparator(StringBuilder builder, ref bool lastWasSeparator)
     {
         if (!lastWasSeparator && builder.Length > 0)
@@ -150,5 +200,13 @@ public sealed class OutputFolderService
             lastWasSeparator = true;
         }
     }
-}
 
+    private static void AppendFileNameSeparator(StringBuilder builder, ref bool lastWasSeparator)
+    {
+        if (!lastWasSeparator && builder.Length > 0)
+        {
+            builder.Append('_');
+            lastWasSeparator = true;
+        }
+    }
+}

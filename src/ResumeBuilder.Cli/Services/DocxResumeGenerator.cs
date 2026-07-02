@@ -85,6 +85,11 @@ public sealed class DocxResumeGenerator
         }
 
         body.Append(new SectionProperties(
+            new PageSize
+            {
+                Width = 12240,
+                Height = 15840
+            },
             new PageMargin
             {
                 Top = 720,
@@ -216,4 +221,3 @@ public sealed class DocxResumeGenerator
         return string.IsNullOrWhiteSpace(value) ? string.Empty : value.Trim();
     }
 }
-

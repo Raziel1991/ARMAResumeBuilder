@@ -74,7 +74,7 @@ public static class CliApplication
         var resume = loadResult.Document;
         var outputService = new OutputFolderService();
         var outputPlan = string.IsNullOrWhiteSpace(options.Output)
-            ? outputService.CreateForOutputRoot(options.OutputRoot ?? "./applications", resume.JobPosting!)
+            ? outputService.CreateForOutputRoot(options.OutputRoot ?? "./applications", resume.JobPosting!, resume.FullName)
             : outputService.CreateForOutput(options.Output);
 
         CopyInputJson(inputPath, outputPlan.JsonFilePath);
@@ -151,4 +151,3 @@ Examples:
 """);
     }
 }
-
